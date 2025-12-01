@@ -43,8 +43,9 @@ interface BookingFormProps {
   rooms: Room[];
   defaultDate?: Date;
   currentUserEmail?: string;
+  currentUserId?: string;
   currentUserRole?: string;
-  onSave: (data: Omit<Booking, 'id' | 'bookedBy'> & { id?: string }) => void;
+  onSave: (data: Omit<Booking, 'id' | 'bookedBy' | 'userId'> & { id?: string }) => void;
   onDelete: (bookingId: string) => void;
   onCancel: () => void;
 }
@@ -75,12 +76,16 @@ const BookingForm: React.FC<BookingFormProps> = ({
   onCancel,
   defaultDate,
   currentUserEmail,
+  currentUserId,
   currentUserRole,
 }) => {
   // Check if user can edit/delete this booking
   // Users can edit their own bookings, admins can edit any booking
-  const canEdit = !booking || currentUserRole === 'admin';
-  const canDelete = booking && currentUserRole === 'admin';
+  const isOwner = booking?.userId === currentUserId;
+  const isAdmin = currentUserRole === 'admin';
+
+  const canEdit = !booking || isAdmin || isOwner;
+  const canDelete = booking && (isAdmin || isOwner);
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(bookingSchema),
@@ -126,7 +131,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
               <FormItem>
                 <FormLabel>Booking Title</FormLabel>
                 <FormControl>
-                  <Input placeholder="e.g., Team Standup" {...field} />
+                  <Input placeholder="e.g., Team Standup" {...field} disabled={!canEdit} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -144,7 +149,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                   defaultValue={field.value}
                 >
                   <FormControl>
-                    <SelectTrigger>
+                    <SelectTrigger disabled={!canEdit}>
                       <SelectValue placeholder="Select a room" />
                     </SelectTrigger>
                   </FormControl>
@@ -176,6 +181,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                           'w-full pl-3 text-left font-normal',
                           !field.value && 'text-muted-foreground'
                         )}
+                        disabled={!canEdit}
                       >
                         {field.value ? (
                           format(field.value, 'PPP')
@@ -213,7 +219,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                     defaultValue={field.value}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger disabled={!canEdit}>
                         <SelectValue placeholder="Select" />
                       </SelectTrigger>
                     </FormControl>
@@ -240,7 +246,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                     defaultValue={field.value}
                   >
                     <FormControl>
-                      <SelectTrigger>
+                      <SelectTrigger disabled={!canEdit}>
                         <SelectValue placeholder="Select" />
                       </SelectTrigger>
                     </FormControl>
@@ -271,11 +277,13 @@ const BookingForm: React.FC<BookingFormProps> = ({
               </Button>
             )}
             <Button type="button" variant="outline" onClick={onCancel}>
-              Cancel
+              {canEdit ? 'Cancel' : 'Close'}
             </Button>
-            <Button type="submit">
-              {booking ? 'Save Changes' : 'Confirm Booking'}
-            </Button>
+            {canEdit && (
+              <Button type="submit">
+                {booking ? 'Save Changes' : 'Confirm Booking'}
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </Form>

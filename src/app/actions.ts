@@ -75,6 +75,7 @@ export async function createBooking(data: {
 }
 
 export async function updateBooking(id: string, data: {
+    roomId: string;
     date: string;
     startTime: string;
     endTime: string;
@@ -97,13 +98,14 @@ export async function updateBooking(id: string, data: {
             return { error: 'Booking not found' };
         }
 
-        if (booking.user.email !== session.user.email && session.user.role !== 'admin') {
+        if (booking.userId !== session.user.id && session.user.role !== 'admin') {
             return { error: 'Unauthorized' };
         }
 
         await prisma.booking.update({
             where: { id },
             data: {
+                roomId: data.roomId,
                 date: data.date,
                 startTime: data.startTime,
                 endTime: data.endTime,
@@ -136,7 +138,7 @@ export async function deleteBooking(id: string) {
             return { error: 'Booking not found' };
         }
 
-        if (booking.user.email !== session.user.email && session.user.role !== 'admin') {
+        if (booking.userId !== session.user.id && session.user.role !== 'admin') {
             return { error: 'Unauthorized' };
         }
 

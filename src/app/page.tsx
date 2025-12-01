@@ -19,7 +19,7 @@ export default async function HomePage() {
     name: r.name,
     capacity: r.capacity,
     color: r.color,
-    category: r.category.name,
+    category: r.category.name as 'conference' | 'focus' | 'lounge',
   }));
 
   const bookings: Booking[] = bookingsData.map((b) => ({
@@ -30,6 +30,8 @@ export default async function HomePage() {
     endTime: b.endTime,
     description: b.description || '',
     bookedBy: b.user.name || 'Unknown',
+    userId: b.user.id,
+    userEmail: b.user.email,
   }));
 
   return <HomePageClient initialBookings={bookings} rooms={rooms} />;

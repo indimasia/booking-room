@@ -104,10 +104,15 @@ export default function HomePageClient({ initialBookings, rooms }: HomePageClien
     };
 
     const handleSaveBooking = async (
-        bookingData: Omit<Booking, 'id' | 'bookedBy'> & { id?: string }
+        bookingData: Omit<Booking, 'id' | 'bookedBy' | 'userId'> & { id?: string }
     ) => {
         // Optimistic update
-        const bookingWithUser = { ...bookingData, bookedBy: session?.user?.name || 'Unknown' };
+        const bookingWithUser = {
+            ...bookingData,
+            bookedBy: session?.user?.name || 'Unknown',
+            userId: session?.user?.id || 'unknown',
+            userEmail: session?.user?.email || 'unknown'
+        };
 
         if (isTimeConflict(bookingWithUser, bookings)) {
             toast({
@@ -121,6 +126,7 @@ export default function HomePageClient({ initialBookings, rooms }: HomePageClien
         if (bookingData.id) {
             // Update
             const result = await updateBooking(bookingData.id, {
+                roomId: bookingData.roomId,
                 date: bookingData.date,
                 startTime: bookingData.startTime,
                 endTime: bookingData.endTime,
@@ -373,6 +379,7 @@ export default function HomePageClient({ initialBookings, rooms }: HomePageClien
                         onCancel={handleCloseDialog}
                         defaultDate={defaultBookingDate}
                         currentUserEmail={session?.user?.email ?? undefined}
+                        currentUserId={session?.user?.id ?? undefined}
                         currentUserRole={session?.user?.role ?? undefined}
                     />
                 </DialogContent>
