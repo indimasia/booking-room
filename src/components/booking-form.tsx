@@ -64,6 +64,14 @@ const bookingSchema = z
   .refine((data) => data.startTime < data.endTime, {
     message: 'End time must be after start time',
     path: ['endTime'],
+  })
+  .refine((data) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return data.date >= today;
+  }, {
+    message: 'Cannot book dates in the past',
+    path: ['date'],
   });
 
 type BookingFormValues = z.infer<typeof bookingSchema>;
