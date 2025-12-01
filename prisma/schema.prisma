@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String    @id @default(cuid())
+  name      String?
+  email     String    @unique
+  password  String
+  role      String    @default("user") // "admin" or "user"
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  bookings  Booking[]
+}
+
+model Category {
+  id    String @id @default(cuid())
+  name  String @unique
+  rooms Room[]
+}
+
+model Room {
+  id         String    @id @default(cuid())
+  name       String
+  capacity   Int
+  color      String    // e.g., "chart-1", "chart-2"
+  categoryId String
+  category   Category  @relation(fields: [categoryId], references: [id])
+  bookings   Booking[]
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  roomId      String
+  room        Room     @relation(fields: [roomId], references: [id])
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  date        String   // Format: YYYY-MM-DD
+  startTime   String   // Format: HH:MM
+  endTime     String   // Format: HH:MM
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

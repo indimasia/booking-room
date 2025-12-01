@@ -1,0 +1,22 @@
+{
+  "placeholderImages": [
+    {
+      "id": "conference-room",
+      "description": "A modern conference room with a large table.",
+      "imageUrl": "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjb25mZXJlbmNlJTIwcm9vbXxlbnwwfHx8fDE3NjQyMTI3Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "conference room"
+    },
+    {
+      "id": "focus-booth",
+      "description": "A quiet booth for individual work.",
+      "imageUrl": "https://images.unsplash.com/photo-1559077450-67c4f2c59cfe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvZmZpY2UlMjBib290aHxlbnwwfHx8fDE3NjQyNjMwNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office booth"
+    },
+    {
+      "id": "team-lounge",
+      "description": "A casual lounge area for team collaboration.",
+      "imageUrl": "https://images.unsplash.com/photo-1759038086917-7dc476207c0f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bG91bmdlJTIwYXJlYXxlbnwwfHx8fDE3NjQyNTQyOTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lounge area"
+    }
+  ]
+}
