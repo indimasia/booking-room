@@ -349,7 +349,10 @@ export default function HomePageClient({ initialBookings, rooms }: HomePageClien
                                 <div className="flex flex-wrap gap-4">
                                     {rooms.map((room) => (
                                         <div key={room.id} className="flex items-center gap-2">
-                                            <div className={`h-3 w-3 rounded-full bg-${room.color}`} />
+                                            <div
+                                                className="h-3 w-3 rounded-full"
+                                                style={{ backgroundColor: `hsl(var(--${room.color}))` }}
+                                            />
                                             <span className="text-sm text-muted-foreground">{room.name}</span>
                                         </div>
                                     ))}

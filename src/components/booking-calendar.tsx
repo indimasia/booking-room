@@ -77,7 +77,7 @@ const BookingCalendar: React.FC<BookingCalendarProps> = ({
         const bookingsForDay = bookings
           .filter((booking) => isSameDay(new Date(booking.date), day))
           .sort((a, b) => a.startTime.localeCompare(b.startTime));
-        
+
         return (
           <div
             key={day.toString()}
@@ -98,9 +98,9 @@ const BookingCalendar: React.FC<BookingCalendarProps> = ({
                 {format(day, 'd')}
               </time>
               {isSameMonth(day, monthStart) && (
-                <Button 
-                  size="icon" 
-                  variant="ghost" 
+                <Button
+                  size="icon"
+                  variant="ghost"
                   className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
                   onClick={() => onAddBooking(day)}
                 >
@@ -111,9 +111,6 @@ const BookingCalendar: React.FC<BookingCalendarProps> = ({
             <div className="mt-1 space-y-1 overflow-y-auto max-h-[calc(100%-2.5rem)]">
               {bookingsForDay.map((booking) => {
                 const room = rooms.find((r) => r.id === booking.roomId);
-                const roomColorStyle = room
-                  ? ({ '--room-color': `var(--${room.color})` } as React.CSSProperties)
-                  : {};
 
                 return (
                   <div
@@ -121,15 +118,14 @@ const BookingCalendar: React.FC<BookingCalendarProps> = ({
                     onClick={() => onSelectBooking(booking)}
                     className={cn(
                       'w-full cursor-pointer truncate rounded-sm p-1 text-xs',
-                      'border-l-4 bg-secondary text-secondary-foreground',
-                      room ? `border-[var(--room-color)]` : 'border-primary'
+                      'border-l-4 bg-secondary text-secondary-foreground'
                     )}
-                    style={roomColorStyle}
+                    style={room ? { borderLeftColor: `hsl(var(--${room.color}))` } : { borderLeftColor: 'hsl(var(--primary))' }}
                   >
                     <p className="font-semibold truncate">{booking.description}</p>
                     <p className="text-xs text-muted-foreground">{booking.startTime} - {booking.endTime}</p>
                     {room && <p className="text-xs text-muted-foreground truncate">{room.name}</p>}
-                     <p className="text-xs text-muted-foreground truncate font-medium">{booking.bookedBy}</p>
+                    <p className="text-xs text-muted-foreground truncate font-medium">{booking.bookedBy}</p>
                   </div>
                 );
               })}

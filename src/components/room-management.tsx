@@ -264,7 +264,10 @@ export default function RoomManagement({ initialRooms, categories }: RoomManagem
                                         <TableCell>{room.capacity}</TableCell>
                                         <TableCell>{room.category.name}</TableCell>
                                         <TableCell>
-                                            <div className={`h-4 w-4 rounded-full bg-${room.color}`} />
+                                            <div
+                                                className="h-4 w-4 rounded-full"
+                                                style={{ backgroundColor: `hsl(var(--${room.color}))` }}
+                                            />
                                         </TableCell>
                                         <TableCell className="text-right">
                                             <div className="flex justify-end gap-2">
@@ -364,7 +367,10 @@ export default function RoomManagement({ initialRooms, categories }: RoomManagem
                                     {COLORS.map((color) => (
                                         <SelectItem key={color.value} value={color.value}>
                                             <div className="flex items-center gap-2">
-                                                <div className={`h-3 w-3 rounded-full bg-${color.value}`} />
+                                                <div
+                                                    className="h-3 w-3 rounded-full"
+                                                    style={{ backgroundColor: `hsl(var(--${color.value}))` }}
+                                                />
                                                 {color.name}
                                             </div>
                                         </SelectItem>

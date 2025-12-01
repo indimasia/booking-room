@@ -106,20 +106,16 @@ const DayViewCalendar: React.FC<DayViewCalendarProps> = ({
               {bookingsForDay.length > 0 ? (
                 bookingsForDay.map((booking) => {
                   const room = getRoom(booking.roomId);
-                  const roomColorStyle = room ? ({ '--room-color': `var(--${room.color})` } as React.CSSProperties) : {};
                   return (
                     <Card
                       key={booking.id}
                       onClick={() => onSelectBooking(booking)}
                       className="cursor-pointer hover:shadow-md transition-shadow"
-                      style={roomColorStyle}
                     >
                       <CardContent className="p-3 flex gap-3 items-center">
                         <div
-                          className={cn(
-                            'w-2 h-full self-stretch rounded-full',
-                            room ? 'bg-[var(--room-color)]' : 'bg-primary'
-                          )}
+                          className="w-2 h-full self-stretch rounded-full"
+                          style={room ? { backgroundColor: `hsl(var(--${room.color}))` } : { backgroundColor: 'hsl(var(--primary))' }}
                         />
                         <div className="flex-1 grid gap-1">
                           <p className="font-semibold">{booking.description}</p>
@@ -131,10 +127,10 @@ const DayViewCalendar: React.FC<DayViewCalendarProps> = ({
                               {room.name}
                             </p>
                           )}
-                           <div className="flex items-center text-sm text-muted-foreground pt-1">
-                              <User className="h-4 w-4 mr-1.5" />
-                              <span>{booking.bookedBy}</span>
-                           </div>
+                          <div className="flex items-center text-sm text-muted-foreground pt-1">
+                            <User className="h-4 w-4 mr-1.5" />
+                            <span>{booking.bookedBy}</span>
+                          </div>
                         </div>
                       </CardContent>
                     </Card>
@@ -158,9 +154,9 @@ const DayViewCalendar: React.FC<DayViewCalendarProps> = ({
         );
       })}
       {isLoading && (
-         <div className="flex justify-center items-center p-4">
-            <p className="text-muted-foreground">Loading more days...</p>
-         </div>
+        <div className="flex justify-center items-center p-4">
+          <p className="text-muted-foreground">Loading more days...</p>
+        </div>
       )}
     </div>
   );
