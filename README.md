@@ -68,3 +68,22 @@ The database seed creates the following default users:
 -   **Test User**
     -   Email: `test@example.com`
     -   Password: `password`
+
+## Deployment
+
+### Deploying to Vercel
+
+This application is optimized for deployment on Vercel. For detailed deployment instructions, see the [Vercel Deployment Guide](docs/vercel-deployment.md).
+
+**Quick Start:**
+
+1. Push your code to GitHub/GitLab/Bitbucket
+2. Import your repository on [Vercel](https://vercel.com/new)
+3. Set up a PostgreSQL database (Vercel Postgres recommended)
+4. Configure environment variables:
+   - `DATABASE_URL`
+   - `NEXTAUTH_SECRET`
+   - `NEXTAUTH_URL`
+5. Deploy and run database migrations
+
+For complete step-by-step instructions, troubleshooting, and best practices, refer to the deployment guide.
